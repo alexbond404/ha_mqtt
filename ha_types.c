@@ -30,6 +30,7 @@ const char *sensor_class_str[] =
 {
     "aqi",
     "carbon_dioxide",
+    "distance",
     "humidity",
     "illuminance",
     "pressure",
