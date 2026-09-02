@@ -25,6 +25,7 @@ extern cJSON* ha_select_get_value_norm(ha_config_handle_t ha_config);
 extern cJSON* ha_sensor_get_value_norm(ha_config_handle_t ha_config);
 extern cJSON* ha_switch_get_value_norm(ha_config_handle_t ha_config);
 extern void ha_climate_append_value_norm(ha_config_handle_t ha_config, cJSON *obj);
+extern void ha_sensor_append_value_norm(ha_config_handle_t ha_config, cJSON *obj);
 
 
 ha_config_handle_t ha_base_config_init(char *name, config_type_e type)
@@ -153,6 +154,9 @@ void ha_base_config_append_value_norm(ha_config_handle_t ha_config, cJSON *obj)
     {
         case CLIMATE:
             ha_climate_append_value_norm(ha_config, obj);
+            break;
+        case SENSOR:
+            ha_sensor_append_value_norm(ha_config, obj);
             break;
         
         default:

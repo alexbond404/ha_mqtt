@@ -87,7 +87,7 @@ static void mqtt_event_handler(void *handler_args, esp_event_base_t base, int32_
                                         if (ha_base_config_has_value(it->config))
                                         {
                                             cJSON *root = cJSON_CreateObject();
-                                            if (it->config->state_topic_vars_cnt)
+                                            if (it->config->state_topic_vars_cnt || it->config->type == SENSOR)
                                             {
                                                 ha_base_config_append_value_norm(it->config, root);
                                             }
@@ -377,7 +377,7 @@ int ha_device_commit(ha_device_handle_t ha_dev)
     {
         if (ha_base_config_has_value(it->config))
         {
-            if (it->config->state_topic_vars_cnt)
+            if (it->config->state_topic_vars_cnt || it->config->type == SENSOR)
             {
                 ha_base_config_append_value_norm(it->config, root);
             }
