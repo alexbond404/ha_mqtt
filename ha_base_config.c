@@ -1,6 +1,7 @@
 #include "ha_base_config.h"
 
 #include <ctype.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/queue.h>
 
